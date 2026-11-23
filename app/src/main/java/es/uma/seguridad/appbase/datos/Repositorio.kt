@@ -53,7 +53,7 @@ class Repositorio(
                    token desaparece: así demuestras la causa en lugar de
                    suponerla.
                    ---------------------------------------------------------- */
-                Log.d("Repositorio", "Login correcto: $respuesta")
+                Log.d("Repositorio", "Login correcto")
 
                 sesion.guardarSesion(respuesta.token, respuesta.usuario)
                 EstadoUi.Exito(respuesta)
@@ -79,6 +79,9 @@ class Repositorio(
                  * devuelve e.message a la interfaz. Esos mensajes llevan rutas,
                  * consultas y direcciones de servidor.
                  */
+                // En P3.1 se imprimió también e.message para ver el fallo del paso 4a.
+                // Se deja sólo el tipo: el mensaje puede llevar datos de la respuesta.
+                Log.w("Repositorio", "Fallo: ${e.javaClass.simpleName} / causa: ${e.cause?.javaClass?.simpleName}")
                 EstadoUi.Error(MotivoError.Desconocido)
             }
         }
@@ -159,6 +162,8 @@ class Repositorio(
                 EstadoUi.Error(MotivoError.Desconocido)
             }
         }
+
+    fun haySesion(): Boolean = sesion.haySesion()
 
     /**
      * Cierra la sesión.

@@ -31,6 +31,9 @@ class VistaModelo(private val repositorio: Repositorio) : ViewModel() {
     private val _estadoDetalle = MutableStateFlow<EstadoUi<Fichaje>>(EstadoUi.Reposo)
     val estadoDetalle: StateFlow<EstadoUi<Fichaje>> = _estadoDetalle.asStateFlow()
 
+    /** Si hay una sesión abierta en memoria (desbloqueada con la huella). */
+    fun haySesion(): Boolean = repositorio.haySesion()
+
     fun entrar(usuario: String, clave: String) {
         viewModelScope.launch {
             _estadoLogin.value = EstadoUi.Cargando

@@ -25,7 +25,10 @@ fun Navegacion(vistaModelo: VistaModelo) {
     val estadoLista by vistaModelo.estadoLista.collectAsState()
     val estadoDetalle by vistaModelo.estadoDetalle.collectAsState()
 
-    NavHost(navController = navController, startDestination = "login") {
+    // Si la puerta biométrica ya ha abierto la sesión, se entra directamente a la lista
+    val inicio = if (vistaModelo.haySesion()) "lista" else "login"
+
+    NavHost(navController = navController, startDestination = inicio) {
 
         composable("login") {
             PantallaLogin(
